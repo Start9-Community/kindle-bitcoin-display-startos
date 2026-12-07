@@ -15,16 +15,15 @@ The pin is the submodule's recorded commit in this repo's tree.
 
 ## Applying the bump
 
-0. Check the version the reference registry serves — it decides which version this release may
-   claim (a follow-up to a version the registry does not serve yet ships under that same
-   version, not a revision bump) and what the release notes must cover (every change since the
-   served version, whether or not this branch shipped it):
+1. Look up the version the Community Registry serves. Use the packaging guide's
+   [reference registry rules](https://docs.start9.com/packaging/versions.html#a-version-is-released-once-the-reference-registry-serves-it)
+   to choose the package version and the release-note baseline:
 
    ```sh
    start-cli -r https://community-registry.start9.com registry package get kindle-bitcoin-display --format json
    ```
 
-1. Move the submodule to the new tag and stage the pointer:
+2. Move the submodule to the new tag and stage the pointer:
 
    ```sh
    git -C upstream fetch --tags
@@ -32,7 +31,7 @@ The pin is the submodule's recorded commit in this repo's tree.
    git add upstream
    ```
 
-2. Diff `upstream/server` between the two tags for what the package relies on: the `THEMES`
+3. Diff `upstream/server` between the two tags for what the package relies on: the `THEMES`
    list in `helpers.mjs` (mirrored in `startos/fileModels/store.json.ts` and
    `startos/actions/configure.ts`), the variables `data.mjs` and `cron.sh` read
    (`MEMPOOL_BASE_URL`, `DISPLAY_THEME`, `DISPLAY_RATE1`, `DISPLAY_RATE2`,
