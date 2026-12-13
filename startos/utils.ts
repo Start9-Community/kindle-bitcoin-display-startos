@@ -10,13 +10,13 @@ export const mempoolBridge = (effects: T.Effects) =>
     internalPort: 8080,
   })
 
-// The host Tor SOCKS proxy for external requests (mempool.space fallback,
-// bitcoin-quotes.com). Falls back to the server IP + 9050 when the tor
-// package is absent: the server's own Tor daemon serves SOCKS there.
+// The Tor service's SOCKS binding, used for public requests (quotes).
+// Resolved without a fallback: port 9050 is not reserved for Tor on StartOS,
+// so a missing binding means no proxy — DISPLAY_FORCE_TOR then keeps
+// public requests off the box while local Mempool updates continue.
 export const torSocksBridge = (effects: T.Effects) =>
   sdk.host.getBridgeAddress(effects, {
     hostId: 'socks',
     packageId: 'tor',
     internalPort: 9050,
-    fallbackPort: 9050,
   })
