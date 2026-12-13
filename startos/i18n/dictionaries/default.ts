@@ -30,7 +30,7 @@ const dict = {
   seconds: 22,
   Mining: 23,
   'Route external requests through Tor': 25,
-  'Routes requests to public services (the mempool.space fallback and bitcoin-quotes.com) through the Tor SOCKS proxy of your StartOS server. The local Mempool connection stays direct.': 26,
+  'Fetches quotes through the Tor service. If Tor is unavailable, the display updates from Mempool without a quote.': 26,
 } as const
 
 /**

@@ -78,11 +78,9 @@ next start and survives until the action is next run.
 
 Upstream reads its settings from a `.env` file; the package empties that file
 at every start and delivers the same variables through the environment, with
-`MEMPOOL_BASE_URL` resolved from the Mempool dependency's bridge address,
-`DISPLAY_SERVER_PORT` fixed at 3030, and `DISPLAY_SOCKS_PROXY` set to the host
-Tor SOCKS bridge when the toggle is on (upstream then routes every external
-request — the mempool.space fallback and bitcoin-quotes.com — through Tor and
-never falls back to direct connections; local Mempool stays direct).
+`MEMPOOL_BASE_URL` resolved from the Mempool dependency's bridge address and
+`DISPLAY_SERVER_PORT` fixed at 3030. The Tor toggle controls
+`DISPLAY_SOCKS_PROXY` for public requests; Mempool requests stay direct.
 
 ## Dependencies
 
@@ -108,9 +106,10 @@ an HTTPS-only address would leave the device with nothing to show. The
 Interfaces tab therefore lists `http://` addresses only, and nothing on this
 interface is secret.
 
-Outbound, the updater reaches Mempool over the bridge and, for the plain and
-random themes, fetches a quote from `bitcoin-quotes.com` on the public
-internet directly.
+Outbound, the updater reaches Mempool over the bridge. The plain and random
+settings fetch a quote over HTTPS from `bitcoin-quotes.com`, through the Tor
+service by default or directly if Tor routing is off. Tor is not built into
+StartOS; local updates do not need it.
 
 ## Installation and First-Run Flow
 
@@ -124,7 +123,7 @@ address — is upstream's and is not automated.
 
 ### `configure` — Configure
 
-- **When to run it:** to change the theme (plain, onchain, lightning, mining, random), either exchange-rate currency, or how often the display refreshes.
+- **When to run it:** to change the theme, exchange-rate currencies, refresh interval, or Tor routing.
 - **What it changes:** `store.json`, then the daemons' environment.
 - **Cost:** both daemons restart, and the updater runs a fresh cycle at once, so the new display is ready within about fifteen seconds.
 - **Repeat safety:** idempotent.
@@ -151,8 +150,7 @@ figures; nothing has to be re-entered.
 1. **The interface is plain HTTP only**, for the Kindle's sake (see Network Access and Interfaces), and there is no browser UI to launch — the page behind it is a preview at most. Use it on the LAN.
 2. **Cron is replaced by the `updater` daemon**, so the interval is a setting rather than a crontab line, and the first update runs at start instead of at the next minute.
 3. **Mempool is required rather than optional.** Upstream falls back to the public `mempool.space` when no local instance is configured; this package always uses the local service.
-4. **The quote for the plain and random themes is fetched from `bitcoin-quotes.com`** over the clearnet, as upstream does; there is no proxy option.
-5. **The Lightning figures depend on Mempool's Lightning explorer** being enabled there; the package cannot enable it.
+4. **The Lightning figures depend on Mempool's Lightning explorer** being enabled there; the package cannot enable it.
 
 ---
 
@@ -174,6 +172,7 @@ startos_managed_env_vars:
   - DISPLAY_RATE2
   - MEMPOOL_BASE_URL
   - UPDATE_INTERVAL
+  - DISPLAY_SOCKS_PROXY
 dependencies: [mempool]
 interfaces:
   ui: { type: api, port: 3030 }

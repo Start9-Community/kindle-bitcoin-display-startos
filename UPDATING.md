@@ -35,9 +35,9 @@ The pin is the submodule's recorded commit in this repo's tree.
    list in `helpers.mjs` (mirrored in `startos/fileModels/store.json.ts` and
    `startos/actions/configure.ts`), the variables `data.mjs` and `cron.sh` read
    (`MEMPOOL_BASE_URL`, `DISPLAY_THEME`, `DISPLAY_RATE1`, `DISPLAY_RATE2`,
-   `DISPLAY_SERVER_PORT`, and `DISPLAY_SOCKS_PROXY`/`DISPLAY_FORCE_TOR`, which `main.ts`
-   supplies via the Tor SOCKS bridge), the Mempool endpoints `data.mjs` calls (the dependency's
-   `versionRange` in `startos/dependencies.ts` must cover them), the `data/` paths `cron.sh`
+   `DISPLAY_SERVER_PORT`, `DISPLAY_SOCKS_PROXY`, and how upstream enforces Tor when no proxy
+   is configured), the Mempool endpoints `data.mjs` calls (the dependency's `versionRange` in
+   `startos/dependencies.ts` must cover them), the `data/` paths `cron.sh`
    writes, and `Dockerfile`'s apt packages against upstream's own `Dockerfile`. Then re-read
    the behavior prose in `README.md` and `instructions.md` (setup, health checks,
    troubleshooting): an upstream behavior change invalidates paraphrased claims that no

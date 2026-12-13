@@ -61,7 +61,7 @@ const inputSpec = InputSpec.of({
   tor: Value.toggle({
     name: i18n('Route external requests through Tor'),
     description: i18n(
-      'Routes requests to public services (the mempool.space fallback and bitcoin-quotes.com) through the Tor SOCKS proxy of your StartOS server. The local Mempool connection stays direct.',
+      'Fetches quotes through the Tor service. If Tor is unavailable, the display updates from Mempool without a quote.',
     ),
     default: true,
   }),

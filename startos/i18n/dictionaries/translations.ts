@@ -28,7 +28,7 @@ export default {
     23: 'Minería',
     24: 'La dirección de la que el Kindle descarga display.png; configúrala como BASE en el script de actualización del Kindle',
     25: 'Redirigir solicitudes externas a través de Tor',
-    26: 'Envía las solicitudes a servicios públicos (el respaldo de mempool.space y bitcoin-quotes.com) a través del proxy SOCKS de Tor de tu servidor StartOS. La conexión local a Mempool sigue siendo directa.',
+    26: 'Obtiene las citas a través del servicio Tor. Si Tor no está disponible, la pantalla se actualiza con datos de Mempool, pero sin cita.',
   },
   de_DE: {
     0: 'Starte Kindle Bitcoin Display!',
@@ -57,7 +57,7 @@ export default {
     23: 'Mining',
     24: 'Die Adresse, von der das Kindle display.png abruft — als BASE im Kindle-Update-Skript eintragen',
     25: 'Externe Anfragen über Tor leiten',
-    26: 'Leitet Anfragen an öffentliche Dienste (der mempool.space-Fallback und bitcoin-quotes.com) durch den Tor-SOCKS-Proxy deines StartOS-Servers. Die lokale Mempool-Verbindung bleibt direkt.',
+    26: 'Ruft Zitate über den Tor-Dienst ab. Ist Tor nicht verfügbar, aktualisiert sich die Anzeige mit Mempool-Daten, aber ohne Zitat.',
   },
   pl_PL: {
     0: 'Uruchamianie Kindle Bitcoin Display!',
@@ -86,7 +86,7 @@ export default {
     23: 'Mining',
     24: 'Adres, z którego Kindle pobiera display.png — ustaw go jako BASE w skrypcie aktualizacji Kindle',
     25: 'Kieruj żądania zewnętrzne przez Tora',
-    26: 'Kieruje żądania do usług publicznych (fallback mempool.space i bitcoin-quotes.com) przez proxy SOCKS Tora na twoim serwerze StartOS. Połączenie z lokalnym Mempool pozostaje bezpośrednie.',
+    26: 'Pobiera cytaty przez usługę Tor. Gdy Tor jest niedostępny, ekran aktualizuje się na podstawie danych z Mempool, ale bez cytatu.',
   },
   fr_FR: {
     0: 'Démarrage de Kindle Bitcoin Display !',
@@ -115,6 +115,6 @@ export default {
     23: 'Minage',
     24: "L'adresse depuis laquelle le Kindle récupère display.png — à définir comme BASE dans le script de mise à jour du Kindle",
     25: 'Acheminer les requêtes externes via Tor',
-    26: 'Achemine les requêtes vers les services publics (le repli mempool.space et bitcoin-quotes.com) via le proxy SOCKS Tor de votre serveur StartOS. La connexion Mempool locale reste directe.',
+    26: 'Récupère les citations via le service Tor. Si Tor est indisponible, l’affichage se met à jour avec les données de Mempool, mais sans citation.',
   },
 } satisfies Record<string, LangDict>
