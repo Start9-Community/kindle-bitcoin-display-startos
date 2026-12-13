@@ -69,17 +69,20 @@ directory.
 
 ## File Models
 
-One model, `store.json`: the display theme, the two exchange-rate currencies
-and the update interval. It is seeded with defaults at install and rewritten
-only by **Configure**. Every key is re-asserted on every start as the daemons'
-environment (`DISPLAY_THEME`, `DISPLAY_RATE1`, `DISPLAY_RATE2`,
-`UPDATE_INTERVAL`), so a hand edit takes effect on the next start and survives
-until the action is next run.
+One model, `store.json`: the display theme, the two exchange-rate currencies,
+the update interval and the Tor toggle. It is seeded with defaults at install
+and rewritten only by **Configure**. Every key is re-asserted on every start as
+the daemons' environment (`DISPLAY_THEME`, `DISPLAY_RATE1`, `DISPLAY_RATE2`,
+`UPDATE_INTERVAL`, `DISPLAY_SOCKS_PROXY`), so a hand edit takes effect on the
+next start and survives until the action is next run.
 
 Upstream reads its settings from a `.env` file; the package empties that file
 at every start and delivers the same variables through the environment, with
-`MEMPOOL_BASE_URL` resolved from the Mempool dependency's bridge address and
-`DISPLAY_SERVER_PORT` fixed at 3030.
+`MEMPOOL_BASE_URL` resolved from the Mempool dependency's bridge address,
+`DISPLAY_SERVER_PORT` fixed at 3030, and `DISPLAY_SOCKS_PROXY` set to the host
+Tor SOCKS bridge when the toggle is on (upstream then routes every external
+request — the mempool.space fallback and bitcoin-quotes.com — through Tor and
+never falls back to direct connections; local Mempool stays direct).
 
 ## Dependencies
 

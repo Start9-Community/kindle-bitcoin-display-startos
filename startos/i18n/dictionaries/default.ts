@@ -29,6 +29,8 @@ const dict = {
   'Adjust display theme, exchange rates, and update interval': 21,
   seconds: 22,
   Mining: 23,
+  'Route external requests through Tor': 25,
+  'Routes requests to public services (the mempool.space fallback and bitcoin-quotes.com) through the Tor SOCKS proxy of your StartOS server. The local Mempool connection stays direct.': 26,
 } as const
 
 /**

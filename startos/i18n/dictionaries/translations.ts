@@ -27,6 +27,8 @@ export default {
     22: 'segundos',
     23: 'Minería',
     24: 'La dirección de la que el Kindle descarga display.png; configúrala como BASE en el script de actualización del Kindle',
+    25: 'Redirigir solicitudes externas a través de Tor',
+    26: 'Envía las solicitudes a servicios públicos (el respaldo de mempool.space y bitcoin-quotes.com) a través del proxy SOCKS de Tor de tu servidor StartOS. La conexión local a Mempool sigue siendo directa.',
   },
   de_DE: {
     0: 'Starte Kindle Bitcoin Display!',
@@ -54,6 +56,8 @@ export default {
     22: 'Sekunden',
     23: 'Mining',
     24: 'Die Adresse, von der das Kindle display.png abruft — als BASE im Kindle-Update-Skript eintragen',
+    25: 'Externe Anfragen über Tor leiten',
+    26: 'Leitet Anfragen an öffentliche Dienste (der mempool.space-Fallback und bitcoin-quotes.com) durch den Tor-SOCKS-Proxy deines StartOS-Servers. Die lokale Mempool-Verbindung bleibt direkt.',
   },
   pl_PL: {
     0: 'Uruchamianie Kindle Bitcoin Display!',
@@ -81,6 +85,8 @@ export default {
     22: 'sekundy',
     23: 'Mining',
     24: 'Adres, z którego Kindle pobiera display.png — ustaw go jako BASE w skrypcie aktualizacji Kindle',
+    25: 'Kieruj żądania zewnętrzne przez Tora',
+    26: 'Kieruje żądania do usług publicznych (fallback mempool.space i bitcoin-quotes.com) przez proxy SOCKS Tora na twoim serwerze StartOS. Połączenie z lokalnym Mempool pozostaje bezpośrednie.',
   },
   fr_FR: {
     0: 'Démarrage de Kindle Bitcoin Display !',
@@ -108,5 +114,7 @@ export default {
     22: 'secondes',
     23: 'Minage',
     24: "L'adresse depuis laquelle le Kindle récupère display.png — à définir comme BASE dans le script de mise à jour du Kindle",
+    25: 'Acheminer les requêtes externes via Tor',
+    26: 'Achemine les requêtes vers les services publics (le repli mempool.space et bitcoin-quotes.com) via le proxy SOCKS Tor de votre serveur StartOS. La connexion Mempool locale reste directe.',
   },
 } satisfies Record<string, LangDict>

@@ -1,7 +1,7 @@
 import { i18n } from './i18n'
 import { sdk } from './sdk'
 import { storeJson } from './fileModels/store.json'
-import { uiPort, mempoolBridge } from './utils'
+import { uiPort, mempoolBridge, torSocksBridge } from './utils'
 
 export const main = sdk.setupMain(async ({ effects }) => {
   console.info(i18n('Starting Kindle Bitcoin Display!'))
@@ -13,12 +13,19 @@ export const main = sdk.setupMain(async ({ effects }) => {
   // resolves to host:port, so prefix it with http:// for the Mempool base URL.
   const mempoolAddr = await mempoolBridge(effects).const()
 
+  // External requests go through the host Tor SOCKS proxy unless the user
+  // opted out. data.mjs never falls back to a direct connection once the
+  // proxy is set, so a failing Tor degrades to empty fields, not cleartext.
+  const torAddr =
+    (store?.tor ?? true) ? await torSocksBridge(effects).const() : null
+
   const sharedEnv: Record<string, string> = {
     DISPLAY_SERVER_PORT: String(uiPort),
     DISPLAY_THEME: store?.theme ?? 'plain',
     DISPLAY_RATE1: store?.rate1 ?? 'USD',
     DISPLAY_RATE2: store?.rate2 ?? 'EUR',
     MEMPOOL_BASE_URL: `http://${mempoolAddr}`,
+    ...(torAddr ? { DISPLAY_SOCKS_PROXY: torAddr } : {}),
   }
 
   const mounts = sdk.Mounts.of().mountVolume({

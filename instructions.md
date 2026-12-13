@@ -10,7 +10,7 @@ A web server that renders a Bitcoin status page — block height, exchange rates
 blocks, mining pools, Lightning statistics, a quote — to a grayscale image your Kindle fetches
 and shows. Everything on it comes from the **Mempool** service on this server, so the display
 never talks to a public explorer; the quote on the plain theme is the one thing fetched from the
-internet.
+internet — by default through Tor, so even that request does not leave a cleartext trail.
 
 The **Kindle Image URL** interface is served over plain `http://`. That is deliberate: the
 Kindle's `wget` cannot use HTTPS, so an encrypted address would leave it with nothing to show.
@@ -23,8 +23,8 @@ the Kindle.
 2. Start Kindle Bitcoin Display. The first successful refresh creates the image, normally about
    fifteen seconds after startup. To preview it, open the **Kindle Image URL** address in a browser
    with `/display.png` added.
-3. Run **Configure** if you want a different theme, other currencies, or a different refresh
-   interval.
+3. Run **Configure** if you want a different theme, other currencies, a different refresh
+   interval, or want to turn the Tor routing off.
 4. On the Kindle, follow the upstream README to install `update.sh`, and set its `BASE` to the
    **Kindle Image URL** address shown on this service's page.
 
