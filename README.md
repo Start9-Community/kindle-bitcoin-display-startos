@@ -71,16 +71,17 @@ directory.
 
 One model, `store.json`: the display theme, the two exchange-rate currencies,
 the update interval and the Tor toggle. It is seeded with defaults at install
-and rewritten only by **Configure**. Every key is re-asserted on every start as
-the daemons' environment (`DISPLAY_THEME`, `DISPLAY_RATE1`, `DISPLAY_RATE2`,
-`UPDATE_INTERVAL`, `DISPLAY_SOCKS_PROXY`), so a hand edit takes effect on the
-next start and survives until the action is next run.
+and rewritten only by **Configure**. Each start applies the stored settings
+to the daemon environment, so a hand edit takes effect on the next start and
+survives until the action is next run.
 
 Upstream reads its settings from a `.env` file; the package empties that file
-at every start and delivers the same variables through the environment, with
-`MEMPOOL_BASE_URL` resolved from the Mempool dependency's bridge address and
-`DISPLAY_SERVER_PORT` fixed at 3030. The Tor toggle controls
-`DISPLAY_SOCKS_PROXY` for public requests; Mempool requests stay direct.
+at every start and delivers the settings through the environment.
+`MEMPOOL_BASE_URL` uses the Mempool dependency's bridge address and
+`DISPLAY_SERVER_PORT` is fixed at 3030. With Tor routing on, the package sets
+`DISPLAY_FORCE_TOR` and sets `DISPLAY_SOCKS_PROXY` only if Tor has a bridge
+binding. Without a usable proxy, the display refreshes from local Mempool
+without a quote.
 
 ## Dependencies
 
@@ -173,6 +174,7 @@ startos_managed_env_vars:
   - MEMPOOL_BASE_URL
   - UPDATE_INTERVAL
   - DISPLAY_SOCKS_PROXY
+  - DISPLAY_FORCE_TOR
 dependencies: [mempool]
 interfaces:
   ui: { type: api, port: 3030 }
