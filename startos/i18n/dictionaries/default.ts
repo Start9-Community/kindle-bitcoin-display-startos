@@ -29,6 +29,8 @@ const dict = {
   'Adjust display theme, exchange rates, and update interval': 21,
   seconds: 22,
   Mining: 23,
+  'Route external requests through Tor': 25,
+  'Fetches quotes through the Tor service. If Tor is unavailable, the display updates from Mempool without a quote.': 26,
 } as const
 
 /**

@@ -8,6 +8,7 @@ const shape = z.looseObject({
   rate1: z.enum(['USD', 'EUR', 'GBP', 'CHF', 'CAD', 'AUD', 'JPY']).catch('USD'),
   rate2: z.enum(['USD', 'EUR', 'GBP', 'CHF', 'CAD', 'AUD', 'JPY']).catch('EUR'),
   updateInterval: z.number().catch(300),
+  tor: z.boolean().catch(true),
 })
 
 export const storeJson = FileHelper.json(

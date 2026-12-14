@@ -58,6 +58,13 @@ const inputSpec = InputSpec.of({
     integer: true,
     units: 'seconds',
   }),
+  tor: Value.toggle({
+    name: i18n('Route external requests through Tor'),
+    description: i18n(
+      'Fetches quotes through the Tor service. If Tor is unavailable, the display updates from Mempool without a quote.',
+    ),
+    default: true,
+  }),
 })
 
 export const configure = sdk.Action.withInput(
@@ -80,6 +87,7 @@ export const configure = sdk.Action.withInput(
       rate1: current?.rate1 ?? 'USD',
       rate2: current?.rate2 ?? 'EUR',
       updateInterval: current?.updateInterval ?? undefined,
+      tor: current?.tor ?? true,
     }
   },
   async ({ effects, input }) => {
@@ -88,6 +96,7 @@ export const configure = sdk.Action.withInput(
       rate1: input.rate1 ?? 'USD',
       rate2: input.rate2 ?? 'EUR',
       updateInterval: input.updateInterval ?? 300,
+      tor: input.tor ?? true,
     })
   },
 )

@@ -69,17 +69,19 @@ directory.
 
 ## File Models
 
-One model, `store.json`: the display theme, the two exchange-rate currencies
-and the update interval. It is seeded with defaults at install and rewritten
-only by **Configure**. Every key is re-asserted on every start as the daemons'
-environment (`DISPLAY_THEME`, `DISPLAY_RATE1`, `DISPLAY_RATE2`,
-`UPDATE_INTERVAL`), so a hand edit takes effect on the next start and survives
-until the action is next run.
+One model, `store.json`: the display theme, the two exchange-rate currencies,
+the update interval and the Tor toggle. It is seeded with defaults at install
+and rewritten only by **Configure**. Each start applies the stored settings
+to the daemon environment, so a hand edit takes effect on the next start and
+survives until the action is next run.
 
 Upstream reads its settings from a `.env` file; the package empties that file
-at every start and delivers the same variables through the environment, with
-`MEMPOOL_BASE_URL` resolved from the Mempool dependency's bridge address and
-`DISPLAY_SERVER_PORT` fixed at 3030.
+at every start and delivers the settings through the environment.
+`MEMPOOL_BASE_URL` uses the Mempool dependency's bridge address and
+`DISPLAY_SERVER_PORT` is fixed at 3030. With Tor routing on, the package sets
+`DISPLAY_FORCE_TOR` and sets `DISPLAY_SOCKS_PROXY` only if Tor has a bridge
+binding. Without a usable proxy, the display refreshes from local Mempool
+without a quote.
 
 ## Dependencies
 
@@ -105,9 +107,10 @@ an HTTPS-only address would leave the device with nothing to show. The
 Interfaces tab therefore lists `http://` addresses only, and nothing on this
 interface is secret.
 
-Outbound, the updater reaches Mempool over the bridge and, for the plain and
-random themes, fetches a quote from `bitcoin-quotes.com` on the public
-internet directly.
+Outbound, the updater reaches Mempool over the bridge. The plain and random
+settings fetch a quote over HTTPS from `bitcoin-quotes.com`, through the Tor
+service by default or directly if Tor routing is off. Tor is not built into
+StartOS; local updates do not need it.
 
 ## Installation and First-Run Flow
 
@@ -121,7 +124,7 @@ address — is upstream's and is not automated.
 
 ### `configure` — Configure
 
-- **When to run it:** to change the theme (plain, onchain, lightning, mining, random), either exchange-rate currency, or how often the display refreshes.
+- **When to run it:** to change the theme, exchange-rate currencies, refresh interval, or Tor routing.
 - **What it changes:** `store.json`, then the daemons' environment.
 - **Cost:** both daemons restart, and the updater runs a fresh cycle at once, so the new display is ready within about fifteen seconds.
 - **Repeat safety:** idempotent.
@@ -148,8 +151,7 @@ figures; nothing has to be re-entered.
 1. **The interface is plain HTTP only**, for the Kindle's sake (see Network Access and Interfaces), and there is no browser UI to launch — the page behind it is a preview at most. Use it on the LAN.
 2. **Cron is replaced by the `updater` daemon**, so the interval is a setting rather than a crontab line, and the first update runs at start instead of at the next minute.
 3. **Mempool is required rather than optional.** Upstream falls back to the public `mempool.space` when no local instance is configured; this package always uses the local service.
-4. **The quote for the plain and random themes is fetched from `bitcoin-quotes.com`** over the clearnet, as upstream does; there is no proxy option.
-5. **The Lightning figures depend on Mempool's Lightning explorer** being enabled there; the package cannot enable it.
+4. **The Lightning figures depend on Mempool's Lightning explorer** being enabled there; the package cannot enable it.
 
 ---
 
@@ -171,6 +173,8 @@ startos_managed_env_vars:
   - DISPLAY_RATE2
   - MEMPOOL_BASE_URL
   - UPDATE_INTERVAL
+  - DISPLAY_SOCKS_PROXY
+  - DISPLAY_FORCE_TOR
 dependencies: [mempool]
 interfaces:
   ui: { type: api, port: 3030 }

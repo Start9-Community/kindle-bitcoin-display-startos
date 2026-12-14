@@ -9,3 +9,14 @@ export const mempoolBridge = (effects: T.Effects) =>
     hostId: 'main',
     internalPort: 8080,
   })
+
+// The Tor service's SOCKS binding, used for public requests (quotes).
+// Resolved without a fallback: port 9050 is not reserved for Tor on StartOS,
+// so a missing binding means no proxy — DISPLAY_FORCE_TOR then keeps
+// public requests off the box while local Mempool updates continue.
+export const torSocksBridge = (effects: T.Effects) =>
+  sdk.host.getBridgeAddress(effects, {
+    hostId: 'socks',
+    packageId: 'tor',
+    internalPort: 9050,
+  })
