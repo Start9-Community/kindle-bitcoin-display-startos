@@ -9,6 +9,7 @@ const dict = {
   'Data Updater': 4,
   'Waiting for a fresh display image': 5,
   'The display image is up to date': 6,
+  'The local Mempool HTTP address is unavailable': 27,
   // interfaces.ts
   'Kindle Image URL': 7,
   'The address the Kindle fetches display.png from — set it as BASE in the Kindle update script': 24,
