@@ -29,6 +29,7 @@ export default {
     24: 'La dirección de la que el Kindle descarga display.png; configúrala como BASE en el script de actualización del Kindle',
     25: 'Redirigir solicitudes externas a través de Tor',
     26: 'Obtiene las citas a través del servicio Tor. Si Tor no está disponible, la pantalla se actualiza con datos de Mempool, pero sin cita.',
+    27: 'La dirección HTTP de Mempool local no está disponible',
   },
   de_DE: {
     0: 'Starte Kindle Bitcoin Display!',
@@ -58,6 +59,7 @@ export default {
     24: 'Die Adresse, von der das Kindle display.png abruft — als BASE im Kindle-Update-Skript eintragen',
     25: 'Externe Anfragen über Tor leiten',
     26: 'Ruft Zitate über den Tor-Dienst ab. Ist Tor nicht verfügbar, aktualisiert sich die Anzeige mit Mempool-Daten, aber ohne Zitat.',
+    27: 'Die HTTP-Adresse des lokalen Mempool-Dienstes ist nicht verfügbar',
   },
   pl_PL: {
     0: 'Uruchamianie Kindle Bitcoin Display!',
@@ -87,6 +89,7 @@ export default {
     24: 'Adres, z którego Kindle pobiera display.png — ustaw go jako BASE w skrypcie aktualizacji Kindle',
     25: 'Kieruj żądania zewnętrzne przez Tora',
     26: 'Pobiera cytaty przez usługę Tor. Gdy Tor jest niedostępny, ekran aktualizuje się na podstawie danych z Mempool, ale bez cytatu.',
+    27: 'Adres HTTP lokalnej usługi Mempool jest niedostępny',
   },
   fr_FR: {
     0: 'Démarrage de Kindle Bitcoin Display !',
@@ -116,5 +119,6 @@ export default {
     24: "L'adresse depuis laquelle le Kindle récupère display.png — à définir comme BASE dans le script de mise à jour du Kindle",
     25: 'Acheminer les requêtes externes via Tor',
     26: 'Récupère les citations via le service Tor. Si Tor est indisponible, l’affichage se met à jour avec les données de Mempool, mais sans citation.',
+    27: 'L’adresse HTTP du service Mempool local est indisponible',
   },
 } satisfies Record<string, LangDict>

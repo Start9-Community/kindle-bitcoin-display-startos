@@ -46,9 +46,9 @@ Express server, Pug views and `cron.sh` screenshot pipeline run unmodified;
 
 One subcontainer, `main`, runs two daemons:
 
-| Daemon    | Command                                | Purpose                                                                                          |
-| --------- | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `web`     | `docker/entrypoint.sh` → `npm start`   | The Express server on 3030: `display.png` for the Kindle, and the page it is rendered from.       |
+| Daemon    | Command                                    | Purpose                                                                                                                                                                    |
+| --------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `web`     | `docker/entrypoint.sh` → `npm start`       | The Express server on 3030: `display.png` for the Kindle, and the page it is rendered from.                                                                                |
 | `updater` | `docker/entrypoint.sh` → `updater-loop.sh` | Runs upstream `cron.sh` — fetch data from Mempool, screenshot the page with headless Firefox, grayscale it — once at start and then every update interval. Requires `web`. |
 
 `docker/entrypoint.sh` seeds an empty `data.json` on the volume so the server
@@ -60,12 +60,12 @@ configuration comes only from the daemon environment.
 One volume, `main`, mounted at `/app/data` — upstream's `server/data/`
 directory.
 
-| File             | Contents                                                             |
-| ---------------- | -------------------------------------------------------------------- |
-| `store.json`     | This package's settings (below).                                     |
+| File             | Contents                                                              |
+| ---------------- | --------------------------------------------------------------------- |
+| `store.json`     | This package's settings (below).                                      |
 | `data.json`      | The last data fetched from Mempool, written by `data.mjs` each cycle. |
-| `screenshot.png` | The last raw Firefox screenshot.                                     |
-| `display.png`    | The grayscale image the Kindle fetches.                              |
+| `screenshot.png` | The last raw Firefox screenshot.                                      |
+| `display.png`    | The grayscale image the Kindle fetches.                               |
 
 ## File Models
 
@@ -77,7 +77,8 @@ survives until the action is next run.
 
 Upstream reads its settings from a `.env` file; the package empties that file
 at every start and delivers the settings through the environment.
-`MEMPOOL_BASE_URL` uses the Mempool dependency's bridge address and
+The updater's `MEMPOOL_BASE_URL` is Mempool's plaintext bridge port at the
+server's bridge IP, which upstream treats as local and never sends through Tor.
 `DISPLAY_SERVER_PORT` is fixed at 3030. With Tor routing on, the package sets
 `DISPLAY_FORCE_TOR` and sets `DISPLAY_SOCKS_PROXY` only if Tor has a bridge
 binding. Without a usable proxy, the display refreshes from local Mempool
@@ -94,8 +95,8 @@ without a quote.
 
 ## Network Access and Interfaces
 
-| Interface id | Type  | Internal port | Protocol   | Serves                                                                     |
-| ------------ | ----- | ------------- | ---------- | -------------------------------------------------------------------------- |
+| Interface id | Type  | Internal port | Protocol   | Serves                                                                                                                                     |
+| ------------ | ----- | ------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `ui`         | `api` | 3030          | plain HTTP | `/display.png` for the Kindle; `/`, `/<theme>` and `/screenshot.png` are the page it is rendered from, viewable in a browser as a preview. |
 
 Its consumer is the Kindle, not a browser, which is why it is an `api`
@@ -137,7 +138,18 @@ None. The service is never held on a prompt.
 ## Health Checks
 
 - **`web` — Image Server.** Port 3030 listening. Not listening past the first few seconds means `npm start` died; read the log.
-- **`updater` — Data Updater.** `success` while `display.png` is newer than twice the update interval; `loading` ("Waiting for a fresh display image") otherwise. Failed data generation, missing or invalid block data, and failed image generation keep the previous image and exit nonzero. Missing optional figures such as fees or prices do not abort a cycle when block data is valid. Firefox's timeout is `FIREFOX_TIMEOUT_SECONDS` (default 120 s). The check watches the image's age, not `data.json`; the updater log identifies the failed step (`Data update failed`, `Invalid block data`, `Screenshot failed`, `Screenshot conversion failed`).
+- **`updater` — Data Updater.** If the local Mempool HTTP address is unavailable,
+  this check reports it and the updater waits for the binding. The image server
+  still serves the last valid image, if any. With a binding, this check reports
+  `success` while `display.png` is newer than twice the update interval;
+  `loading` ("Waiting for a fresh display image") otherwise. Failed data
+  generation, missing or invalid block data, and failed image generation keep
+  the previous image and exit nonzero. Missing optional figures such as fees or
+  prices do not abort a cycle when block data is valid. Firefox's timeout is
+  `FIREFOX_TIMEOUT_SECONDS` (default 120 s). The check watches the image's age,
+  not `data.json`; the updater log identifies the failed step (`Data update
+failed`, `Invalid block data`, `Screenshot failed`, `Screenshot conversion
+failed`).
 
 ## Backups and Restore
 
